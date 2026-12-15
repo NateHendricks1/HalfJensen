@@ -71,9 +71,10 @@ npx prisma migrate dev --name init
 ## Milestone status
 
 - **M0 Foundations** — done (Next.js + Prisma scaffold; Vercel project linked locally)
-- **M1 Marketing shell** — in progress
-- M2 Auth + single-player account
-- M3 Questionnaire
+- **M1 Marketing shell** — done
+- **M1.5 Questionnaire** — done locally (localStorage; no auth)
+- M2 Auth + single-player account (migrate local answers)
+- M3 _(folded)_ authenticated save/resume with M2
 - M4 Jurisdiction packs
 - M5 Hybrid draft engine
 - M6 Paywall & entitlements

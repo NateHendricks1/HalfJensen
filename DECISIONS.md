@@ -9,3 +9,4 @@ Recorded during PRD open-question resolution. Update this file when a decision c
 5. **Attorney review marketplace:** Explicitly deferred (not MVP).
 6. **Domain:** TBD.
 7. **Generation:** Hybrid — jurisdiction templates + constrained AI (slot polish + plain-language explanations). Not free-form statute invention.
+8. **Milestone order:** Questionnaire ships as **M1.5 before auth (M2)**. Answers persist in `localStorage` until accounts migrate them to Postgres.
