@@ -70,8 +70,8 @@ npx prisma migrate dev --name init
 
 ## Milestone status
 
-- **M0 Foundations** — in progress / scaffolding complete locally (Vercel deploy pending credentials)
-- M1 Marketing shell
+- **M0 Foundations** — done (Next.js + Prisma scaffold; Vercel project linked locally)
+- **M1 Marketing shell** — in progress
 - M2 Auth + single-player account
 - M3 Questionnaire
 - M4 Jurisdiction packs
