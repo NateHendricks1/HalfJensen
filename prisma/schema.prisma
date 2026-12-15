@@ -1,0 +1,81 @@
+// HalfJensen — M0 foundation schema (empty product tables ready for M2+)
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AgreementType {
+  PRENUP
+  POSTNUP
+}
+
+enum AgreementStatus {
+  DRAFT_QUESTIONNAIRE
+  READY_TO_PAY
+  PAID
+  GENERATED
+  ARCHIVED
+}
+
+/// Authenticated account (Clerk/Auth.js subject mapped in M2)
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects     AgreementProject[]
+  entitlements Entitlement[]
+}
+
+/// Single-player agreement workspace (partner invite is optional later)
+model AgreementProject {
+  id           String          @id @default(cuid())
+  ownerId      String
+  type         AgreementType   @default(PRENUP)
+  status       AgreementStatus @default(DRAFT_QUESTIONNAIRE)
+  jurisdiction String? // e.g. "US-CA"
+  answers      Json            @default("{}")
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  owner        User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  generations  DraftGeneration[]
+
+  @@index([ownerId])
+}
+
+model Entitlement {
+  id              String   @id @default(cuid())
+  userId          String
+  stripeSessionId String?  @unique
+  regenerationsLeft Int    @default(10)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model DraftGeneration {
+  id              String   @id @default(cuid())
+  projectId       String
+  templateVersion String
+  promptVersion   String
+  modelId         String?
+  content         Json
+  plainLanguage   Json?
+  createdAt       DateTime @default(now())
+
+  project AgreementProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
