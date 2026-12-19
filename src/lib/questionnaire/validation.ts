@@ -1,5 +1,8 @@
 import type { Answers, FieldDefinition, StepDefinition } from "./types";
 import { UNSURE_VALUE } from "./types";
+import { isSupportedJurisdiction } from "./us-states";
+
+const JURISDICTION_FIELD_IDS = new Set(["jurisdiction", "currentResidency"]);
 
 export function isEmptyValue(value: unknown): boolean {
   if (value === null || value === undefined) return true;
@@ -19,6 +22,14 @@ export function validateStep(
     const value = answers[field.id];
     if (isEmptyValue(value)) {
       errors[field.id] = "This field is required.";
+      continue;
+    }
+
+    if (
+      JURISDICTION_FIELD_IDS.has(field.id) &&
+      (typeof value !== "string" || !isSupportedJurisdiction(value))
+    ) {
+      errors[field.id] = "Please select a valid US state.";
     }
   }
 

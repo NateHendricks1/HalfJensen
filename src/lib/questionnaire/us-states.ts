@@ -62,3 +62,12 @@ export const US_JURISDICTIONS: UsJurisdiction[] = [
 export function getJurisdiction(code: string | undefined) {
   return US_JURISDICTIONS.find((j) => j.code === code);
 }
+
+/** Questionnaire answers store ISO-style codes such as `US-CA`. */
+export function isSupportedJurisdiction(code: string | undefined) {
+  const jurisdiction = getJurisdiction(code);
+  if (!jurisdiction) return false;
+  const abbr = jurisdiction.code.replace(/^US-/, "");
+  // USPS abbreviations are two letters. DC is a district, not a state.
+  return abbr.length === 2 && abbr !== "DC";
+}
