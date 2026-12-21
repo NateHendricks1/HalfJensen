@@ -65,9 +65,6 @@ export function getJurisdiction(code: string | undefined) {
 
 /** Questionnaire answers store ISO-style codes such as `US-CA`. */
 export function isSupportedJurisdiction(code: string | undefined) {
-  const jurisdiction = getJurisdiction(code);
-  if (!jurisdiction) return false;
-  const abbr = jurisdiction.code.replace(/^US-/, "");
-  // USPS abbreviations are two letters. DC is a district, not a state.
-  return abbr.length === 2 && abbr !== "DC";
+  // HalfJensen supports all 50 US states plus DC.
+  return Boolean(getJurisdiction(code));
 }
